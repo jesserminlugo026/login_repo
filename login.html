@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3: Username Password Input</title>
+    <style>
+        body {
+            /* Matches the standard serif font in the screenshots */
+            font-family: 'Times New Roman', Times, serif; 
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Large input fields to match the video layout */
+        .form-group input {
+            font-size: 40px;
+            padding: 5px 10px;
+            width: 350px; 
+            border: 1px solid #777;
+        }
+
+        /* Large submit button */
+        #submitBtn {
+            font-size: 44px;
+            padding: 10px;
+            width: 374px; /* Matches input width + padding */
+            background-color: #f0f0f0;
+            border: 1px solid #777;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username">
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password">
+    </div>
+
+    <button id="submitBtn">Submit</button>
+
+    <script>
+        // 1. Target the elements
+        const userIn = document.getElementById('username');
+        const passIn = document.getElementById('password');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // 2. Add event listener to the Submit button
+        submitBtn.addEventListener('click', function() {
+            const username = userIn.value;
+            const password = passIn.value;
+
+            // 3. Log values to the console (Matches your 3rd screenshot)
+            console.log("Username: " + username);
+            console.log("Password: " + password);
+
+            // 4. Validation Logic
+            // Regular expressions to check for at least one uppercase and lowercase letter
+            const hasUpperCase = /[A-Z]/.test(password);
+            const hasLowerCase = /[a-z]/.test(password);
+            const isLongEnough = password.length > 8;
+
+            // If any of the conditions are false, show the alert
+            if (!isLongEnough || !hasUpperCase || !hasLowerCase) {
+                alert("Password should be more than 8 characters and contain both uppercase and lowercase characters.");
+            }
+        });
+    </script>
+
+</body>
+</html>
